@@ -1,0 +1,84 @@
+[33mcec64ae[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeature/backend-8-atomic-commits[m[33m, [m[1;31morigin/feature/backend-8-atomic-commits[m[33m)[m test: add API routes documentation and tests
+A	.postman/resources.yaml
+A	docs/postman/SI-RUSUNAWA-API.postman_collection.json
+A	public/.htaccess
+A	public/favicon.ico
+A	public/index.php
+A	public/robots.txt
+A	resources/css/app.css
+A	resources/js/app.js
+A	resources/views/welcome.blade.php
+A	routes/api.php
+A	routes/api.php.bak
+A	routes/console.php
+A	routes/web.php
+A	tests/Feature/ExampleTest.php
+A	tests/TestCase.php
+A	tests/Unit/ExampleTest.php
+[33mcc9607e[m feat: implement booking management API
+A	app/Http/Controllers/Api/BookingController.php
+[33m3ded0f5[m feat: implement room and facility APIs
+A	app/Http/Controllers/Api/FacilityController.php
+A	app/Http/Controllers/Api/RoomController.php
+[33m4601438[m feat: add API request validation
+A	app/Http/Requests/StoreBookingRequest.php
+A	app/Http/Requests/StoreFacilityRequest.php
+A	app/Http/Requests/StoreRoomRequest.php
+A	app/Http/Requests/UpdateBookingStatusRequest.php
+A	app/Http/Requests/UpdateFacilityRequest.php
+A	app/Http/Requests/UpdateRoomRequest.php
+[33m6a89384[m feat: implement admin authorization middleware
+A	app/Http/Middleware/AdminMiddleware.php
+[33m7c038d6[m feat: implement API authentication
+A	app/Http/Controllers/Api/AuthController.php
+A	app/Http/Requests/LoginRequest.php
+A	app/Http/Requests/RegisterRequest.php
+[33m4185a00[m feat: add database schema and application models
+A	app/Models/Booking.php
+A	app/Models/Room.php
+A	app/Models/RoomFacility.php
+A	app/Models/User.php
+A	database/factories/UserFactory.php
+A	database/migrations/0001_01_01_000000_create_users_table.php
+A	database/migrations/0001_01_01_000001_create_cache_table.php
+A	database/migrations/0001_01_01_000002_create_jobs_table.php
+A	database/migrations/2026_11_19_151133_create_personal_access_tokens_table.php
+A	database/migrations/2026_11_19_162334_add_nim_phone_role_to_users_table.php
+A	database/migrations/2026_11_19_172905_create_rooms_table.php
+A	database/migrations/2026_11_19_173424_create_room_facilities_table.php
+A	database/migrations/2026_11_19_180837_add_columns_to_room_facilities_table.php
+A	database/migrations/2026_11_19_181333_create_bookings_table.php
+A	database/migrations/2026_11_23_073912_change_room_id_foreign_key_on_bookings_table.php
+A	database/migrations/2026_11_23_114132_add_checked_in_at_to_bookings_table.php
+A	database/migrations/2026_11_23_131503_add_checked_out_at_to_bookings_table.php
+A	database/seeders/DatabaseSeeder.php
+[33mb4b9239[m chore: configure Laravel backend project
+A	.editorconfig
+A	.env.example
+A	.gitattributes
+A	.gitignore
+A	.npmrc
+A	app/Http/Controllers/Controller.php
+A	app/Providers/AppServiceProvider.php
+A	artisan
+A	bootstrap/app.php
+A	bootstrap/cache/.gitignore
+A	bootstrap/providers.php
+A	composer.json
+A	composer.lock
+A	config/app.php
+A	config/auth.php
+A	config/cache.php
+A	config/database.php
+A	config/filesystems.php
+A	config/logging.php
+A	config/mail.php
+A	config/queue.php
+A	config/sanctum.php
+A	config/services.php
+A	config/session.php
+A	package.json
+A	phpunit.xml
+A	vite.config.js
+[33me63d441[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Initial commit
+A	README.md

@@ -1,0 +1,137 @@
+[33m86556f2[m[33m ([m[1;31morigin/feature/api-implementation[m[33m, [m[1;32mfeature/api-implementation[m[33m)[m Implement backend API for SI-RUSUNAWA
+ .editorconfig                                      |   18 [32m+[m
+ .env.example                                       |   65 [32m+[m
+ .gitattributes                                     |   11 [32m+[m
+ .gitignore                                         |   46 [32m+[m
+ .npmrc                                             |    2 [32m+[m
+ .postman/resources.yaml                            |   13 [32m+[m
+ AGENTS.md                                          |   47 [32m+[m
+ CLAUDE.md                                          |   47 [32m+[m
+ README-lokal-backup.md                             |   58 [32m+[m
+ README-lokal-sementara.md                          |   58 [32m+[m
+ app/Http/Controllers/Api/AuthController.php        |   73 [32m+[m
+ app/Http/Controllers/Api/AuthController.php.bak    |   74 [32m+[m
+ ...ngController-before-checkin-20261123-201822.php |  197 [32m+[m
+ .../Api/BookingController-before-checkout-fix.php  |  295 [32m+[m
+ .../BookingController-before-date-checkin-fix.php  |  305 [32m+[m
+ app/Http/Controllers/Api/BookingController.php     |  312 [32m+[m
+ app/Http/Controllers/Api/BookingController.php.bak |  101 [32m+[m
+ app/Http/Controllers/Api/FacilityController.php    |   73 [32m+[m
+ .../Api/RoomController-before-formrequest-fix.php  |   91 [32m+[m
+ app/Http/Controllers/Api/RoomController.php        |   85 [32m+[m
+ app/Http/Controllers/Controller.php                |    8 [32m+[m
+ app/Http/Middleware/AdminMiddleware.php            |   21 [32m+[m
+ app/Http/Requests/LoginRequest-before-fix.php      |   29 [32m+[m
+ app/Http/Requests/LoginRequest.php                 |   31 [32m+[m
+ app/Http/Requests/RegisterRequest-before-fix.php   |   40 [32m+[m
+ app/Http/Requests/RegisterRequest.php              |   39 [32m+[m
+ app/Http/Requests/StoreBookingRequest.php          |   32 [32m+[m
+ app/Http/Requests/StoreBookingRequest_backup.php   |   33 [32m+[m
+ app/Http/Requests/StoreFacilityRequest.php         |   29 [32m+[m
+ app/Http/Requests/StoreRoomRequest-before-fix.php  |   29 [32m+[m
+ app/Http/Requests/StoreRoomRequest.php             |   52 [32m+[m
+ app/Http/Requests/UpdateBookingStatusRequest.php   |   29 [32m+[m
+ app/Http/Requests/UpdateFacilityRequest.php        |   29 [32m+[m
+ app/Http/Requests/UpdateRoomRequest-before-fix.php |   29 [32m+[m
+ app/Http/Requests/UpdateRoomRequest.php            |   51 [32m+[m
+ app/Models/Booking.php                             |   41 [32m+[m
+ app/Models/Room.php                                |   29 [32m+[m
+ app/Models/RoomFacility.php                        |   20 [32m+[m
+ app/Models/User.php                                |   41 [32m+[m
+ app/Providers/AppServiceProvider.php               |   36 [32m+[m
+ artisan                                            |   18 [32m+[m
+ bootstrap/app.php                                  |   29 [32m+[m
+ bootstrap/cache/.gitignore                         |    2 [32m+[m
+ bootstrap/providers.php                            |    7 [32m+[m
+ composer.json                                      |   87 [32m+[m
+ composer.lock                                      | 8534 [32m++++++++++++++++++++[m
+ config/app.php                                     |  126 [32m+[m
+ config/auth.php                                    |  117 [32m+[m
+ config/cache.php                                   |  136 [32m+[m
+ config/database.php                                |  184 [32m+[m
+ config/filesystems.php                             |   80 [32m+[m
+ config/logging.php                                 |  140 [32m+[m
+ config/mail.php                                    |  118 [32m+[m
+ config/queue.php                                   |  129 [32m+[m
+ config/sanctum.php                                 |   87 [32m+[m
+ config/services.php                                |   38 [32m+[m
+ config/session.php                                 |  233 [32m+[m
+ database/.gitignore                                |    1 [32m+[m
+ database/factories/UserFactory.php                 |   45 [32m+[m
+ .../0001_01_01_000000_create_users_table.php       |   49 [32m+[m
+ .../0001_01_01_000001_create_cache_table.php       |   35 [32m+[m
+ .../0001_01_01_000002_create_jobs_table.php        |   59 [32m+[m
+ ..._151133_create_personal_access_tokens_table.php |   33 [32m+[m
+ ...19_162334_add_nim_phone_role_to_users_table.php |   25 [32m+[m
+ .../2026_11_19_172905_create_rooms_table.php       |   28 [32m+[m
+ ...6_11_19_173424_create_room_facilities_table.php |   27 [32m+[m
+ ...180837_add_columns_to_room_facilities_table.php |   32 [32m+[m
+ .../2026_11_19_181333_create_bookings_table.php    |   39 [32m+[m
+ ...hange_room_id_foreign_key_on_bookings_table.php |  102 [32m+[m
+ ..._114132_add_checked_in_at_to_bookings_table.php |   22 [32m+[m
+ ...131503_add_checked_out_at_to_bookings_table.php |   22 [32m+[m
+ database/seeders/DatabaseSeeder.php                |  117 [32m+[m
+ .../SI-RUSUNAWA-API.postman_collection.json        |  938 [32m+++[m
+ package.json                                       |   19 [32m+[m
+ phpunit.xml                                        |   36 [32m+[m
+ .../New Collection-1/.resources/definition.yaml    |    2 [32m+[m
+ .../New Collection/.resources/definition.yaml      |    1 [32m+[m
+ .../New Collection/New Request.request.yaml        |    4 [32m+[m
+ .../SI-RUSUNAWA API/.resources/definition.yaml     |   11 [32m+[m
+ .../01 - Authentication/.resources/definition.yaml |    2 [32m+[m
+ .../01 - Authentication/Login.request.yaml         |   23 [32m+[m
+ .../01 - Authentication/Logout.request.yaml        |   18 [32m+[m
+ .../01 - Authentication/Register.request.yaml      |   23 [32m+[m
+ .../.resources/definition.yaml                     |    2 [32m+[m
+ .../List Room Facilities.request.yaml              |    8 [32m+[m
+ .../List Rooms.request.yaml                        |    8 [32m+[m
+ .../Room Detail.request.yaml                       |    8 [32m+[m
+ .../03 - User Profile/.resources/definition.yaml   |    2 [32m+[m
+ .../Get Current User.request.yaml                  |   10 [32m+[m
+ .../.resources/definition.yaml                     |    2 [32m+[m
+ .../Booking Detail.request.yaml                    |   10 [32m+[m
+ .../Cancel Booking.request.yaml                    |   10 [32m+[m
+ .../Create Booking.request.yaml                    |   14 [32m+[m
+ .../04 - Student Bookings/My Bookings.request.yaml |   10 [32m+[m
+ .../05 - Admin Bookings/.resources/definition.yaml |    2 [32m+[m
+ .../Admin Booking Detail.request.yaml              |   10 [32m+[m
+ .../Approve or Reject Booking.request.yaml         |   14 [32m+[m
+ .../05 - Admin Bookings/Check In.request.yaml      |   10 [32m+[m
+ .../05 - Admin Bookings/Check Out.request.yaml     |   10 [32m+[m
+ .../List All Bookings.request.yaml                 |   10 [32m+[m
+ .../06 - Admin Rooms/.resources/definition.yaml    |    2 [32m+[m
+ .../06 - Admin Rooms/Create Room.request.yaml      |   14 [32m+[m
+ .../06 - Admin Rooms/Delete Room.request.yaml      |   10 [32m+[m
+ .../06 - Admin Rooms/Update Room.request.yaml      |   14 [32m+[m
+ .../.resources/definition.yaml                     |    2 [32m+[m
+ .../Add Facility.request.yaml                      |   14 [32m+[m
+ .../Delete Facility.request.yaml                   |   10 [32m+[m
+ .../Update Facility.request.yaml                   |   14 [32m+[m
+ postman/globals/workspace.globals.yaml             |    2 [32m+[m
+ public/.htaccess                                   |   25 [32m+[m
+ public/favicon.ico                                 |    0
+ public/index.php                                   |   20 [32m+[m
+ public/robots.txt                                  |    2 [32m+[m
+ resources/css/app.css                              |    9 [32m+[m
+ resources/js/app.js                                |    1 [32m+[m
+ resources/views/welcome.blade.php                  |  223 [32m+[m
+ routes/api.php                                     |  135 [32m+[m
+ routes/api.php.bak                                 |   37 [32m+[m
+ routes/console.php                                 |    8 [32m+[m
+ routes/web.php                                     |    7 [32m+[m
+ storage/app/.gitignore                             |    4 [32m+[m
+ storage/app/private/.gitignore                     |    2 [32m+[m
+ storage/app/public/.gitignore                      |    2 [32m+[m
+ storage/framework/.gitignore                       |   10 [32m+[m
+ storage/framework/cache/.gitignore                 |    4 [32m+[m
+ storage/framework/cache/data/.gitignore            |    2 [32m+[m
+ storage/framework/cache/locks/.gitignore           |    2 [32m+[m
+ storage/framework/sessions/.gitignore              |    2 [32m+[m
+ storage/framework/testing/.gitignore               |    2 [32m+[m
+ storage/framework/views/.gitignore                 |    2 [32m+[m
+ storage/logs/.gitignore                            |    2 [32m+[m
+ tests/Feature/ExampleTest.php                      |   19 [32m+[m
+ tests/TestCase.php                                 |   10 [32m+[m
+ tests/Unit/ExampleTest.php                         |   16 [32m+[m
+ vite.config.js                                     |   24 [32m+[m
+ 135 files changed, 15189 insertions(+)
