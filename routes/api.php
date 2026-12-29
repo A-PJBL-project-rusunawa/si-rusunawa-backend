@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BookingController;
 use App\Http\Controllers\Api\RoomController;
 use App\Http\Controllers\Api\FacilityController;
+use App\Http\Controllers\Api\AnnouncementController;
 
 // ==========================================
 // AUTENTIKASI TANPA LOGIN
@@ -39,7 +40,6 @@ Route::middleware('auth:sanctum')->group(function () {
     // Logout
     Route::post('/logout', [AuthController::class, 'logout']);
 
-
     // ======================================
     // BOOKING MAHASISWA
     // ======================================
@@ -51,17 +51,31 @@ Route::middleware('auth:sanctum')->group(function () {
         'myBookings'
     ]);
 
-// Detail pemesanan milik pengguna
-Route::get('/bookings/{id}', [
-    BookingController::class,
-    'show'
-]);
+    // Detail pemesanan milik pengguna
+    Route::get('/bookings/{id}', [
+        BookingController::class,
+        'show'
+    ]);
 
-// Batalkan pemesanan milik pengguna
-Route::delete('/bookings/{id}', [
-    BookingController::class,
-    'cancel'
-]);
+    // Batalkan pemesanan milik pengguna
+    Route::delete('/bookings/{id}', [
+        BookingController::class,
+        'cancel'
+    ]);
+
+    // ======================================
+    // PENGUMUMAN MAHASISWA
+    // ======================================
+
+    Route::get('/announcements', [
+        AnnouncementController::class,
+        'index'
+    ]);
+
+    Route::get('/announcements/{id}', [
+        AnnouncementController::class,
+        'show'
+    ]);
 
     // ======================================
     // ROUTE KHUSUS ADMIN
@@ -69,17 +83,21 @@ Route::delete('/bookings/{id}', [
 
     Route::middleware('admin')->prefix('admin')->group(function () {
 
-        // Booking
+        // ======================================
+        // MANAJEMEN BOOKING
+        // ======================================
+
         Route::get('/bookings', [
             BookingController::class,
             'index'
         ]);
 
-// Detail pemesanan untuk admin
-Route::get('/bookings/{id}', [
-    BookingController::class,
-    'adminShow'
-]);
+        // Detail pemesanan untuk admin
+        Route::get('/bookings/{id}', [
+            BookingController::class,
+            'adminShow'
+        ]);
+
         Route::patch('/bookings/{id}/status', [
             BookingController::class,
             'updateStatus'
@@ -96,8 +114,10 @@ Route::get('/bookings/{id}', [
             'checkOut'
         ]);
 
+        // ======================================
+        // MANAJEMEN KAMAR
+        // ======================================
 
-        // Manajemen kamar
         Route::post('/rooms', [
             RoomController::class,
             'store'
@@ -113,8 +133,10 @@ Route::get('/bookings/{id}', [
             'destroy'
         ]);
 
+        // ======================================
+        // MANAJEMEN FASILITAS
+        // ======================================
 
-        // Manajemen fasilitas
         Route::post('/rooms/{roomId}/facilities', [
             FacilityController::class,
             'store'
@@ -127,6 +149,40 @@ Route::get('/bookings/{id}', [
 
         Route::delete('/facilities/{id}', [
             FacilityController::class,
+            'destroy'
+        ]);
+
+        // ======================================
+        // MANAJEMEN PENGUMUMAN ADMIN
+        // ======================================
+
+        Route::get('/announcements', [
+            AnnouncementController::class,
+            'adminIndex'
+        ]);
+
+        Route::get('/announcements/{id}', [
+            AnnouncementController::class,
+            'adminShow'
+        ]);
+
+        Route::post('/announcements', [
+            AnnouncementController::class,
+            'store'
+        ]);
+
+        Route::put('/announcements/{id}', [
+            AnnouncementController::class,
+            'update'
+        ]);
+
+        Route::patch('/announcements/{id}/publish', [
+            AnnouncementController::class,
+            'publish'
+        ]);
+
+        Route::delete('/announcements/{id}', [
+            AnnouncementController::class,
             'destroy'
         ]);
 
