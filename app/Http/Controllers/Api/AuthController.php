@@ -30,13 +30,7 @@ class AuthController extends Controller
             'role' => 'mahasiswa',
         ]);
 
-        $token = $user->createToken('si-rusunawa')->plainTextToken;
-
-        return response()->json([
-            'message' => 'Pendaftaran berhasil.',
-            'user' => new UserResource($user),
-            'token' => $token,
-        ], 201);
+        return $this->tokenResponse($user, 'Pendaftaran berhasil.', 201);
     }
 
     public function login(Request $request)
@@ -54,13 +48,7 @@ class AuthController extends Controller
             ]);
         }
 
-        $token = $user->createToken('si-rusunawa')->plainTextToken;
-
-        return response()->json([
-            'message' => 'Login berhasil.',
-            'user' => new UserResource($user),
-            'token' => $token,
-        ]);
+        return $this->tokenResponse($user, 'Login berhasil.');
     }
 
     public function logout(Request $request)
@@ -70,5 +58,16 @@ class AuthController extends Controller
         return response()->json([
             'message' => 'Logout berhasil.',
         ]);
+    }
+
+    private function tokenResponse(User $user, string $message, int $status = 200)
+    {
+        $token = $user->createToken('si-rusunawa')->plainTextToken;
+
+        return response()->json([
+            'message' => $message,
+            'user' => new UserResource($user),
+            'token' => $token,
+        ], $status);
     }
 }
